@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""El home de babel en telar: la página es el juego (un lienzo) y, arriba, cómo va.
+
+Lo declara `[secciones.babel]` en ~/.config/telar/config.toml; telar lo corre al abrir la
+pestaña. El juego vive en src/ (un archivo por área) y index.html los carga con <script src>;
+telar lo mete como srcdoc, donde no hay rutas relativas, así que aquí se juntan en un solo
+html en cada pedido (editar src/ se ve con el siguiente ↻). La memoria del juego vive en
+~/.local/state/babel/memoria.json: la escribe el panel de telar (contrato `memoria` del lienzo).
+"""
+import json
+import re
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+ESTADO = Path.home() / ".local/state/babel"
+MEMORIA = ESTADO / "memoria.json"
+CONSTRUIDO = ESTADO / "babel.html"
+
+
+def construir():
+    """index.html con cada <script src="src/…"> metido adentro."""
+    html = (AQUI / "index.html").read_text()
+    html = re.sub(r'<script src="(src/[^"]+\.js)"></script>',
+                  lambda m: "<script>\n" + (AQUI / m.group(1)).read_text() + "</script>", html)
+    ESTADO.mkdir(parents=True, exist_ok=True)
+    CONSTRUIDO.write_text(html)
+    return CONSTRUIDO
+
+
+sub = "breakout de la biblioteca · clic en el juego para tomar el teclado"
+try:
+    m = json.loads(MEMORIA.read_text())
+    st = m.get("stats", {})
+    sub = (f"{st.get('corridas', 0)} lecturas · mejor piso {st.get('mejor', 0)} · "
+           f"§ {m.get('folios', 0)} · clic en el juego para tomar el teclado")
+except (OSError, ValueError):
+    pass
+
+print(json.dumps({
+    "titulo": "babel",
+    "subtitulo": sub,
+    "bloques": [{"lienzo": {"archivo": str(construir()), "alto": 640, "memoria": str(MEMORIA)}}],
+}, ensure_ascii=False))

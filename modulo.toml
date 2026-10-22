@@ -1,0 +1,5 @@
+# Módulo de telar: babel como app del panel (ver docs/configuracion.md de telar, [modulos]).
+descripcion = "breakout de la biblioteca"
+
+[app]
+pagina = ["casa"]

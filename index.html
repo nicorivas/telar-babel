@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>babel</title>
+<!--
+  babel — breakout roguelike con estética de terminal, para el dashboard de telar.
+  El mundo es una sola biblioteca de diez pisos-anillo, cada uno de ochenta pantallas de vuelta,
+  que se genera de a trozos; la pantalla es la luz de una lámpara que la paleta lleva por ella. Todo en una grilla de celdas de ancho fijo: cada glifo ocupa
+  una celda y la bola se mueve en puntos braille (2×4 por celda).
+  El código vive en src/, un archivo por área, cargados en orden como scripts clásicos que
+  comparten el ámbito global. Abierto directo en un navegador, carga src/ con <script src>;
+  para telar, `casa` lo junta en un solo html (srcdoc no admite rutas relativas).
+  Memoria: window.lienzo.memoria / window.lienzo.guardar (telar), o localStorage si se abre
+  directo en un navegador. Parámetros: ?fuente=…&fondo=…&debug=1&auto=1&turbo=4
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #11111b; }
+  canvas { display: block; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0"></canvas>
+<script src="src/00-motor.js"></script>
+<script src="src/10-datos.js"></script>
+<script src="src/20-mundo.js"></script>
+<script src="src/22-trozos.js"></script>
+<script src="src/24-lugares.js"></script>
+<script src="src/25-zonas.js"></script>
+<script src="src/30-lectura.js"></script>
+<script src="src/40-paleta.js"></script>
+<script src="src/50-bola.js"></script>
+<script src="src/55-libro.js"></script>
+<script src="src/60-paso.js"></script>
+<script src="src/70-dibujo.js"></script>
+<script src="src/80-pantallas.js"></script>
+<script src="src/90-entrada.js"></script>
+<script src="src/99-bucle.js"></script>
+</body>
+</html>
